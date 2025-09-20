@@ -1,12 +1,12 @@
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 import java.time.Duration;
@@ -72,6 +72,7 @@ public class logIin {
         SoftAssert soft = new SoftAssert();
         String ActualCreatedMessage = driver.findElement(By.xpath("//*[@id=\"form\"]/div/div/div/h2/b")).getText();
         String ExpectedCreatedMessage = "ACCOUNT CREATED!";
+
         soft.assertEquals(ActualCreatedMessage,ExpectedCreatedMessage, "ACCOUNT CREATED!");
         soft.assertAll();
         driver.manage().window().minimize();
@@ -87,8 +88,16 @@ public class logIin {
         wait = new WebDriverWait(driver,(Duration.ofSeconds(30)));
         String ecpected_logout_visible = "Logout";
         String actual_logout_visible = driver.findElement(By.xpath("//a[normalize-space()='Logout']")).getText();
+     /*Flunet wait*/
+          Wait<WebDriver> fluentWait = new FluentWait<>(driver)
 
-        SoftAssert soft = new SoftAssert();
+                  .withTimeout(Duration.ofSeconds(20))         // Wait up to 20 seconds
+
+                  .pollingEvery(Duration.ofSeconds(2))         // Poll every 2 seconds
+
+                  .ignoring(ElementNotInteractableException.class);
+          WebElement button = fluentWait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[normalize-space()='Logout']")));
+                SoftAssert soft = new SoftAssert();
         soft.assertEquals(actual_logout_visible,ecpected_logout_visible,"Logout is not visible");
         soft.assertAll();
     }
