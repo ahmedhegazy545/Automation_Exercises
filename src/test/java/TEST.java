@@ -3,7 +3,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
-import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 import org.openqa.selenium.By;
@@ -11,7 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 import java.time.Duration;
 @Test
-public class logIin {
+public class TEST {
     WebDriver driver;
     WebDriverWait wait;
     @BeforeTest
@@ -20,7 +19,7 @@ public class logIin {
         driver = new ChromeDriver();
         driver.get("https://automationexercise.com");
         //Implicit wait
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
         driver.manage().window().maximize();
     }
 
@@ -29,7 +28,6 @@ public class logIin {
 
 
         driver.findElement(By.xpath("//a[normalize-space()='Signup / Login']")).click();
-
         driver.findElement(By.xpath("//input[@placeholder='Name']")).sendKeys("Hegazy");
         driver.findElement(By.xpath("//input[@data-qa='signup-email']")).sendKeys("maahmed7216655452@gmail.com");
         driver.findElement(By.xpath("//button[normalize-space()='Signup']")).click();
@@ -56,7 +54,6 @@ public class logIin {
         WebElement country = driver.findElement(By.id("country"));
         Select count = new Select(country);
         count.selectByValue("Canada");
-
         driver.findElement(By.id("state")).sendKeys("Cairo");
         driver.findElement(By.id("city")).sendKeys("Cairo");
         driver.findElement(By.id("zipcode")).sendKeys("12345");
@@ -81,7 +78,7 @@ public class logIin {
 
       public void login() {
 
-        driver.findElement(By.xpath("//a[normalize-space()='Signup / Login']")).click();
+
         driver.findElement(By.xpath("//input[@data-qa='login-email']")).sendKeys("maahmed14785@gmail.com");
         driver.findElement(By.xpath("//input[@placeholder='Password']")).sendKeys("Hegazy@545");
         driver.findElement(By.xpath("//button[normalize-space()='Login']")).click();
@@ -101,8 +98,4 @@ public class logIin {
         soft.assertEquals(actual_logout_visible,ecpected_logout_visible,"Logout is not visible");
         soft.assertAll();
     }
-@AfterTest
-public void teardown() {
-    driver.quit();
-}
 }
