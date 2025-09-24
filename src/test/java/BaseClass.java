@@ -1,5 +1,4 @@
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.*;
 
 public class BaseClass {
     @BeforeTest
@@ -10,7 +9,6 @@ public class BaseClass {
     @AfterTest
     public void tearDown()
     {
-
-       // DriverManager.quitDriver();
+      //  DriverManager.close();
     }
 }
